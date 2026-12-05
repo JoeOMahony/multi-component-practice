@@ -1,0 +1,12 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: multi-app
+nodes:
+  - role: control-plane
+  - role: worker
+    labels:
+      mongo-data: "true"
+    extraMounts:
+      - hostPath: /workspaces/multi-component-practice/multi-component-app/data
+        containerPath: /mnt/mongo-data
+  - role: worker
